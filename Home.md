@@ -131,13 +131,12 @@ $ sudo make install
 
 ### <a name="section3-5">3.5. DeviceConnect-NodeJSのチェックアウト</a>
 
+Raspberry Pi上の任意の場所にDeviceConnect-NodeJSをチェックアウトします。
 ```
 $ git clone https://github.com/DeviceConnect/DeviceConnect-NodeJS
-$ cd <DeviceConnect-NodeJS>/package/deviceconnect-manager
-$ npm install
 ```
 
-以下、DeviceConnect-NodeJS のチェックアウト先のパスを <DeviceConnect-NodeJS> と表記します。
+以下、チェックアウト先のパスを &lt;DeviceConnect-NodeJS&gt; と表記します。
 
 ### <a name="section3-6">3.6. Device Connect Managerのインストール</a>
 
