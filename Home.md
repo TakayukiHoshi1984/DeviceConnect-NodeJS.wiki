@@ -17,15 +17,16 @@
 OSのインストール・Firmwareのアップデート・WiFi接続・HDの容量拡張などは、基本的な部分であるため、説明を省きます。
 
 ## <a name="section2">2. 推奨環境</a>
+・Hardware: Raspberry Pi2 Model B Board<br>
 
-・raspbian<br>
+・OS: Raspbian<br>
 No LSB modules are available.<br>
 Distributor ID:	Raspbian<br>
 Description:	Raspbian GNU/Linux 8.0 (jessie)<br>
 Release:	8.0<br>
 Codename:	jessie<br>
 <br>
-・node.js<br>
+・Node.js<br>
 v5.1.0
 
 ## <a name="section3">3. 準備</a>
