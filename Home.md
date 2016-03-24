@@ -1,17 +1,22 @@
 ## 目次
 * [1\.　はじめに](#section1)
-* [2\.　推奨](#section2)
-* [3\.　nodebrew](#section3)
-* [4\.　USBマイクの設定](#section4)
-* [5\.　カメラの有効化](#section5)
-* [6\.　mjpg_streamerのインストール](#section6)
+* [2\.　推奨環境](#section2)
+* [3\.　準備](#section3)
+* [3\.1\.　nodebrewのインストール](#section3-1)
+* [3\.2\.　USBマイクの設定](#section3-2)
+* [3\.3\.　カメラの有効化](#section3-3)
+* [3\.4\.　mjpg_streamerのインストール](#section3-4)
+* [3\.5\.　DeviceConnect-NodeJSのチェックアウト](#section3-5)
+* [3\.6\.　Device Connect Managerのインストール](#section3-6)
+* [3\.7\.　Hostデバイスプラグインのインストール](#section3-7)
+* [4\.　DeviceConnectの起動](#section4)
 
 
-## <a name="section1">1. はじめに
+## <a name="section1">1. はじめに</a>
 本ドキュメントは、DeviceConnect-NodeJSを動作させるためのRaspberry Piの環境設定について解説します。<br>
 OSのインストール・Firmwareのアップデート・WiFi接続・HDの容量拡張などは、基本的な部分であるため、説明を省きます。
 
-## <a name="section2">2. 推奨
+## <a name="section2">2. 推奨環境</a>
 
 ・raspbian<br>
 No LSB modules are available.<br>
@@ -23,8 +28,9 @@ Codename:	jessie<br>
 ・node.js<br>
 v5.1.0
 
+## <a name="section3">3. 準備</a>
 
-## <a name="section3">3. nodebrew
+### <a name="section3-1">3.1. nodebrewのインストール
 NodeJSを管理するソフトとして、nodebrewを使用します。
 nodebrewのインストールは以下のようにしてください。
 
@@ -52,7 +58,7 @@ $ node -v
 v5.1.0
 ```
 
-## <a name="section4">4. USBマイクの設定
+### <a name="section3-2">3.2. USBマイクの設定</a>
 USBマイクをRaspberryPiに接続します。
 その後、以下のファイルを編集します。
 
@@ -89,7 +95,7 @@ $ sudo modprobe snd_pcm_oss
 $ cat /proc/asound/modules
 ```
 
-## <a name="section5">5. カメラの有効化
+### <a name="section3-3">3.3. カメラの有効化
 RaspberryPiでカメラを有効化してください。
 
 ```
@@ -99,7 +105,7 @@ $ sudo raspi-config
 設定画面を終了することでRaspberryPiが再起動します。
 
 
-## <a name="section6">6. mjpg_streamerのインストール
+### <a name="section3-4">3.4. mjpg_streamerのインストール</a>
 NodeJS版HostのPreviewの動作をmjpg_streamerに行わせます。
 そのために<a href="https://github.com/jacksonliam/mjpg-streamer">mjpg_streamer</a>のインストールを行ってください。
 
@@ -123,5 +129,52 @@ $ make
 $ sudo make install
 ```
 
+### <a name="section3-5">3.5. DeviceConnect-NodeJSのチェックアウト</a>
 
+```
+$ git clone https://github.com/DeviceConnect/DeviceConnect-NodeJS
+$ cd <DeviceConnect-NodeJS>/package/deviceconnect-manager
+$ npm install
+```
 
+以下、DeviceConnect-NodeJS のチェックアウト先のパスを <DeviceConnect-NodeJS> と表記します。
+
+### <a name="section3-6">3.6. Device Connect Managerのインストール</a>
+
+下記のコマンドを実行し、Device Connect Managerの依存関係を解決してください。
+
+```
+$ cd <DeviceConnect-NodeJS>/package/deviceconnect-manager
+$ npm install
+```
+
+### <a name="section3-7">3.7. Hostデバイスプラグインのインストール</a>
+
+下記のコマンドを実行し、Hostデバイスプラグインの依存関係を解決してください。
+
+```
+$ cd <DeviceConnect-NodeJS>/package/deviceconnect-plugin-host
+$ npm install
+```
+
+次に、下記のコマンドを実行し、音声取得用Addonをビルドしてください。
+
+```
+$ npm install -g node-gyp
+$ cd profile
+$ node-gyp configure
+$ node-gyp build
+```
+
+## <a name="section4">4. DeviceConnectの起動確認</a>
+
+```
+$ cd <DeviceConnect-NodeJS>/package/deviceconnect-manager
+$ npm start
+```
+上記コマンドを実行し、下記のメッセージが出力されていれば起動完了です。
+
+```
+Device Connect Manager is running on:
+    - http://localhost:4035
+```
