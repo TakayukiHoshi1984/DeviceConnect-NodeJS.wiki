@@ -144,7 +144,7 @@ $ git clone https://github.com/DeviceConnect/DeviceConnect-NodeJS
 下記のコマンドを実行し、Device Connect Managerの依存関係を解決してください。
 
 ```
-$ cd <DeviceConnect-NodeJS>/package/deviceconnect-manager
+$ cd <DeviceConnect-NodeJS>/packages/deviceconnect-manager
 $ npm install
 ```
 
@@ -153,7 +153,7 @@ $ npm install
 下記のコマンドを実行し、Hostデバイスプラグインの依存関係を解決してください。
 
 ```
-$ cd <DeviceConnect-NodeJS>/package/deviceconnect-plugin-host
+$ cd <DeviceConnect-NodeJS>/packages/deviceconnect-plugin-host
 $ npm install
 ```
 
@@ -169,7 +169,7 @@ $ node-gyp build
 ## <a name="section4">4. DeviceConnectの起動確認</a>
 
 ```
-$ cd <DeviceConnect-NodeJS>/package/deviceconnect-manager
+$ cd <DeviceConnect-NodeJS>/packages/deviceconnect-manager
 $ npm start
 ```
 上記コマンドを実行し、下記のメッセージが出力されていれば起動完了です。
