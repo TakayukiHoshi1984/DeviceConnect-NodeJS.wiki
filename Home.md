@@ -1,6 +1,6 @@
 ## 目次
 * [1\.　はじめに](#section1)
-* [2\.　推奨環境](#section2)
+* [2\.　動作環境](#section2)
 * [3\.　準備](#section3)
 * [3\.1\.　nodebrewのインストール](#section3-1)
 * [3\.2\.　USBマイクの設定](#section3-2)
@@ -16,7 +16,7 @@
 本ドキュメントは、DeviceConnect-NodeJSを動作させるためのRaspberry Piの環境設定について解説します。<br>
 OSのインストール・Firmwareのアップデート・WiFi接続・HDの容量拡張などは、基本的な部分であるため、説明を省きます。
 
-## <a name="section2">2. 推奨環境</a>
+## <a name="section2">2. 動作環境</a>
 ・Hardware: Raspberry Pi2 Model B Board<br>
 
 ・OS: Raspbian<br>
