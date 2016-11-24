@@ -122,7 +122,7 @@ mjpg_streamerを以下のようにダウンロードしてから、ビルドを�
 
 ```
 $ git clone https://github.com/jacksonliam/mjpg-streamer.git
-$ cd mjpg-streamer-experimental
+$ cd mjpg-streamer/mjpg-streamer-experimental
 $ mkdir _build
 $ cd _build
 $ cmake ..
